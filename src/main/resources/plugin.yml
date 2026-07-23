@@ -1,0 +1,12 @@
+name: TAB-Sync
+version: 1.0.0
+main: dev.kubister11.tabsync.TabSyncPlugin
+api-version: "1.20"
+author: Kubister11
+description: Synchronizes tablist players across sector servers via NATS.
+softdepend:
+  - TAB
+permissions:
+  tabsync.admin:
+    description: Manage TAB-Sync
+    default: op

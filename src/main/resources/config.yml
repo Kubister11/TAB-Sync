@@ -1,0 +1,24 @@
+# ==========================================================================
+#  TAB-Sync  -  cross-sector tablist synchronization over NATS
+# ==========================================================================
+
+nats:
+  url: "nats://127.0.0.1:4222"
+  username: ""
+  password: ""
+
+sync:
+  group: "survival"
+  server-id: ""
+  heartbeat-seconds: 10
+  timeout-seconds: 30
+
+tablist:
+  use-display-name: true
+  show-skins: true
+  sync-latency: true
+
+  # Mirror TAB's tablist sorting across sectors (uses TAB's team names via
+  # scoreboard-team packets). Requires TAB on every sector with the same
+  # sorting config. Turn off if you don't use TAB sorting.
+  sync-sorting: true
