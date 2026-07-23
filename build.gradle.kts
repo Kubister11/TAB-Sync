@@ -10,7 +10,6 @@ version = "1.0.0"
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")   // Paper API
-    maven("https://repo.dmulloy2.net/repository/public/")        // ProtocolLib
     maven("https://jitpack.io")                                  // TAB-API
     maven("https://repo.panda-lang.org/releases")               // LiteCommands
     maven("https://repo.codemc.io/repository/maven-releases/")  // PacketEvents

@@ -2,7 +2,7 @@
 
 Addon for [TAB](https://github.com/NEZNAMY/TAB) that **synchronizes tablist players across sector servers**.
 
-Each sector (a separate Spigot/Paper backend) runs this plugin. Every server
+Each sector (a separate Paper backend) runs this plugin. Every server
 publishes its online players over the [`dev.kubister11:messenger`](https://central.sonatype.com/artifact/dev.kubister11/messenger)
 library (**NATS** transport); every server subscribes to the others and injects
 their players into the local tablist with **PacketEvents** (shaded in — no
@@ -14,7 +14,8 @@ Nothing runs on the proxy.
 ## Requirements
 
 - **Java 25** on every sector (required by the messenger library)
-- Spigot/**Paper** 1.20+ backends (Paper required for display-name sync)
+- **Paper** 1.20+ backends (Paper's bundled adventure is required for the
+  display-name and skin injection)
 - A reachable **NATS** server (https://nats.io) — one instance for all sectors
 - TAB itself is optional (`softdepend`); if present, its formatting is picked up
 
@@ -84,7 +85,7 @@ Registered via LiteCommands (not declared in `plugin.yml`):
 ```
 [Sector A] --publish FULL/ADD/REMOVE--> (subject tabsync.<group>.roster) <--subscribe-- [Sector B]
    ^                                                                                      |
-   |------------------------- inject remote players via ProtocolLib ----------------------|
+   |------------------------- inject remote players via PacketEvents ---------------------|
 ```
 
 Messages travel with `MessageScope.GLOBAL`; messenger resolves the subject as
