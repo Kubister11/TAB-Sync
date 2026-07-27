@@ -120,10 +120,13 @@ class RosterManager(
         }
 
         if (removed.isNotEmpty() || upserts.isNotEmpty() || teamChanges.isNotEmpty()) {
+            val removedUuids = removed.map { it.uuid }
+            val infos = if (upserts.isNotEmpty()) this.injector.infosOf(upserts) else emptyList()
+
             for (viewer in Bukkit.getOnlinePlayers()) {
-                this.injector.removeInfo(viewer, removed.map { it.uuid })
+                this.injector.removeInfo(viewer, removedUuids)
                 removed.forEach { e -> e.teamName?.let { this.injector.removeTeam(viewer, it) } }
-                this.injector.sendInfo(viewer, upserts)
+                this.injector.sendInfos(viewer, infos)
                 for ((oldTeam, newTeam, entryName) in teamChanges) {
                     oldTeam?.let { this.injector.removeTeam(viewer, it) }
                     newTeam?.let { this.injector.createTeam(viewer, it, entryName) }

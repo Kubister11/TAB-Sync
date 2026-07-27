@@ -31,17 +31,27 @@ class TablistInjector(
     private val logger: Logger,
 ) {
 
-    fun sendInfo(viewer: Player, entries: Collection<PlayerEntry>) {
-        if (entries.isEmpty()) return
-        val actions = EnumSet.of(
+    private companion object {
+        val UPDATE_ACTIONS: EnumSet<Action> = EnumSet.of(
             Action.ADD_PLAYER,
             Action.UPDATE_LISTED,
             Action.UPDATE_LATENCY,
             Action.UPDATE_DISPLAY_NAME,
             Action.UPDATE_GAME_MODE,
         )
-        val infos = entries.map { this.toPlayerInfo(it) }
-        this.send(viewer, WrapperPlayServerPlayerInfoUpdate(actions, infos))
+    }
+
+    fun infosOf(entries: Collection<PlayerEntry>): List<PlayerInfo> =
+        entries.map { this.toPlayerInfo(it) }
+
+    fun sendInfos(viewer: Player, infos: List<PlayerInfo>) {
+        if (infos.isEmpty()) return
+        this.send(viewer, WrapperPlayServerPlayerInfoUpdate(UPDATE_ACTIONS, infos))
+    }
+
+    fun sendInfo(viewer: Player, entries: Collection<PlayerEntry>) {
+        if (entries.isEmpty()) return
+        this.sendInfos(viewer, this.infosOf(entries))
     }
 
     fun removeInfo(viewer: Player, uuids: Collection<UUID>) {
